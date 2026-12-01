@@ -1,0 +1,22 @@
+# Pizza AI - dependencies (NEW FILE)
+# NOTE: reconstructed from the imports in src/*.py, app.py and the notebooks.
+# Versions are lower bounds; google-genai keeps the pin used in pizzeria_assistant.ipynb.
+
+# --- core project (src/rag.py, src/assistant.py, src/engine.py, src/ticket.py) ---
+google-genai>=2.12.1,<3
+sentence-transformers>=3.0
+numpy>=1.26
+pydantic>=2.0
+
+# --- web interface (app.py) ---
+streamlit>=1.36
+
+# --- experiments, notebook and report (evaluation.py, make_report.py, notebook) ---
+pandas>=2.0
+matplotlib>=3.8
+reportlab>=4.0
+jupyterlab>=4.0
+ipykernel>=6.0
+
+# --- tests ---
+pytest>=8.0

@@ -1,0 +1,92 @@
+[
+    {
+        "id": "M01",
+        "restaurant": "pizza_house",
+        "question": "What are the ingredients of Margherita?",
+        "expected_answer": "tomato sauce, mozzarella, basil"
+    },
+    {
+        "id": "M02",
+        "restaurant": "pizza_house",
+        "question": "How much is a Large Margherita?",
+        "expected_answer": "900 DA"
+    },
+    {
+        "id": "M03",
+        "restaurant": "pizza_house",
+        "question": "Does Tuna pizza contain fish?",
+        "expected_answer": "Yes, it contains fish."
+    },
+    {
+        "id": "M04",
+        "restaurant": "pizza_house",
+        "question": "What are the opening hours?",
+        "expected_answer": "Every day: 10:00 - 23:00"
+    },
+    {
+        "id": "M05",
+        "restaurant": "pizza_house",
+        "question": "How much is delivery to Bouakal?",
+        "expected_answer": "200 DA"
+    },
+    {
+        "id": "M06",
+        "restaurant": "italian_corner",
+        "question": "What are the ingredients of Chicken Alfredo?",
+        "expected_answer": "chicken, cream, parmesan"
+    },
+    {
+        "id": "M07",
+        "restaurant": "italian_corner",
+        "question": "How much is a Medium Salami?",
+        "expected_answer": "950 DA"
+    },
+    {
+        "id": "M08",
+        "restaurant": "italian_corner",
+        "question": "Does Tuna Special contain fish?",
+        "expected_answer": "Yes, it contains fish."
+    },
+    {
+        "id": "M09",
+        "restaurant": "italian_corner",
+        "question": "What is the promotion?",
+        "expected_answer": "Free drink with orders above 2500 DA"
+    },
+    {
+        "id": "M10",
+        "restaurant": "italian_corner",
+        "question": "How much is delivery to Fesdis?",
+        "expected_answer": "250 DA"
+    },
+    {
+        "id": "M11",
+        "restaurant": "fast_pizza",
+        "question": "What are the ingredients of BBQ Express?",
+        "expected_answer": "chicken, BBQ sauce, onions"
+    },
+    {
+        "id": "M12",
+        "restaurant": "fast_pizza",
+        "question": "How much is a Large Cheese Mix?",
+        "expected_answer": "1100 DA"
+    },
+    {
+        "id": "M13",
+        "restaurant": "fast_pizza",
+        "question": "Does Tuna Express contain fish?",
+        "expected_answer": "Yes, it contains fish."
+    },
+    {
+        "id": "M14",
+        "restaurant": "fast_pizza",
+        "question": "What are the opening hours?",
+        "expected_answer": "Every day: 09:00 - 01:00"
+    },
+    {
+        "id": "M15",
+        "restaurant": "fast_pizza",
+        "question": "How much is delivery to Tazoult?",
+        "expected_answer": "280 DA"
+    }
+]

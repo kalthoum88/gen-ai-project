@@ -1,0 +1,65 @@
+{
+  "systems": {
+    "rag": {
+      "n_questions": 49,
+      "n_correct": 49,
+      "accuracy_pct": 100.0,
+      "n_errors": 0,
+      "invented_prices_total": 1,
+      "answers_with_invented_prices": 1,
+      "mean_latency_s": 3.3,
+      "mean_prompt_chars": 1744,
+      "n_orders": 13,
+      "exact_orders": 13,
+      "exact_order_pct": 100.0,
+      "exact_order_with_delivery_pct": 100.0,
+      "name_acc_pct": 100.0,
+      "size_acc_pct": 100.0,
+      "quantity_acc_pct": 100.0,
+      "modification_acc_pct": 100.0,
+      "order_errors": 0,
+      "invalid_item_names": 0
+    },
+    "full_menu": {
+      "n_questions": 49,
+      "n_correct": 49,
+      "accuracy_pct": 100.0,
+      "n_errors": 0,
+      "invented_prices_total": 0,
+      "answers_with_invented_prices": 0,
+      "mean_latency_s": 2.24,
+      "mean_prompt_chars": 4938,
+      "n_orders": 13,
+      "exact_orders": 13,
+      "exact_order_pct": 100.0,
+      "exact_order_with_delivery_pct": 100.0,
+      "name_acc_pct": 100.0,
+      "size_acc_pct": 100.0,
+      "quantity_acc_pct": 100.0,
+      "modification_acc_pct": 100.0,
+      "order_errors": 0,
+      "invalid_item_names": 0
+    }
+  },
+  "by_category": {
+    "rag": {
+      "allergen": 100.0,
+      "general": 100.0,
+      "ingredient": 100.0,
+      "missing_item": 100.0,
+      "multilingual": 100.0,
+      "order_total": 100.0,
+      "price": 100.0
+    },
+    "full_menu": {
+      "allergen": 100.0,
+      "general": 100.0,
+      "ingredient": 100.0,
+      "missing_item": 100.0,
+      "multilingual": 100.0,
+      "order_total": 100.0,
+      "price": 100.0
+    }
+  },
+  "n_questions": 49
+}

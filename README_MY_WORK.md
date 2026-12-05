@@ -54,7 +54,25 @@ data/restaurants.json ──► src/rag.py ──► ask_restaurant_assistant() 
 ## 5. Experimental results
 
 <!-- RESULTS_START -->
-**PENDING - the experiment has not been executed yet.** No Gemini API key was available when this README was prepared, so no result is shown. Run `python evaluation.py --run`; this block is then replaced automatically by the measured table.
+_Measured on 2026-12-05 with `python evaluation.py --run` (49 questions)._
+
+| Metric | RAG | Full-Menu |
+|---|---|---|
+| Answer accuracy (%) | 100.0 | 100.0 |
+| Correct / total | 49/49 | 49/49 |
+| Exact orders (%) | 100.0 | 100.0 |
+| Exact orders incl. delivery (%) | 100.0 | 100.0 |
+| Pizza-name accuracy (%) | 100.0 | 100.0 |
+| Size accuracy (%) | 100.0 | 100.0 |
+| Quantity accuracy (%) | 100.0 | 100.0 |
+| Modification accuracy (%) | 100.0 | 100.0 |
+| Invented prices (count, target 0) | 1 | 0 |
+| Answers with invented prices | 1 | 0 |
+| API errors | 0 | 0 |
+| Mean latency / question (s) | 3.3 | 2.24 |
+| Mean prompt size (chars) | 1744 | 4938 |
+
+Answer accuracy: RAG 100.0% vs Full-Menu 100.0% - tie. Exact orders: RAG 100.0% vs Full-Menu 100.0%. Invented prices: RAG 1, Full-Menu 0 - the zero-invented-prices target was NOT met by every system. Prompt size: RAG 1744 chars vs Full-Menu 4938 chars (mean latency 3.3 s vs 2.24 s).
 <!-- RESULTS_END -->
 
 Detailed outputs: `results/results.csv`, `results/summary.json`, `results/fig_*.png`, `failure_analysis.md`, `docs/results_report.pdf`.

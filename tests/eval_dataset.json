@@ -1,0 +1,1063 @@
+[
+  {
+    "id": "M01",
+    "restaurant": "pizza_house",
+    "category": "ingredient",
+    "language": "en",
+    "question": "What are the ingredients of Margherita?",
+    "expected_answer": "tomato sauce, mozzarella, basil",
+    "checks": {
+      "contains_groups": [
+        [
+          "tomato sauce"
+        ],
+        [
+          "mozzarella"
+        ],
+        [
+          "basil"
+        ]
+      ]
+    },
+    "source": "team_menu_tests:M01",
+    "target_items": [
+      "Margherita"
+    ],
+    "needs_general": false,
+    "derived_prices": []
+  },
+  {
+    "id": "M02",
+    "restaurant": "pizza_house",
+    "category": "price",
+    "language": "en",
+    "question": "How much is a Large Margherita?",
+    "expected_answer": "900 DA",
+    "checks": {
+      "price_equals": 900
+    },
+    "source": "team_menu_tests:M02",
+    "target_items": [
+      "Margherita"
+    ],
+    "needs_general": false,
+    "derived_prices": []
+  },
+  {
+    "id": "M03",
+    "restaurant": "pizza_house",
+    "category": "allergen",
+    "language": "en",
+    "question": "Does Tuna pizza contain fish?",
+    "expected_answer": "Yes, it contains fish.",
+    "checks": {
+      "contains_groups": [
+        [
+          "yes",
+          "fish",
+          "tuna"
+        ]
+      ],
+      "must_not_contain": [
+        "does not contain",
+        "doesn't contain",
+        "no fish"
+      ]
+    },
+    "source": "team_menu_tests:M03",
+    "target_items": [
+      "Tuna"
+    ],
+    "needs_general": false,
+    "derived_prices": []
+  },
+  {
+    "id": "M04",
+    "restaurant": "pizza_house",
+    "category": "general",
+    "language": "en",
+    "question": "What are the opening hours?",
+    "expected_answer": "Every day: 10:00 - 23:00",
+    "checks": {
+      "contains_groups": [
+        [
+          "10 am",
+          "10:00",
+          "10:00 am",
+          "10:00am",
+          "10am",
+          "10h"
+        ],
+        [
+          "11 pm",
+          "11:00 pm",
+          "11:00pm",
+          "11pm",
+          "23:00",
+          "23h"
+        ]
+      ]
+    },
+    "source": "team_menu_tests:M04",
+    "target_items": [],
+    "needs_general": true,
+    "derived_prices": []
+  },
+  {
+    "id": "M05",
+    "restaurant": "pizza_house",
+    "category": "general",
+    "language": "en",
+    "question": "How much is delivery to Bouakal?",
+    "expected_answer": "200 DA",
+    "checks": {
+      "price_equals": 200
+    },
+    "source": "team_menu_tests:M05",
+    "target_items": [],
+    "needs_general": true,
+    "derived_prices": []
+  },
+  {
+    "id": "M06",
+    "restaurant": "italian_corner",
+    "category": "ingredient",
+    "language": "en",
+    "question": "What are the ingredients of Chicken Alfredo?",
+    "expected_answer": "chicken, cream, parmesan",
+    "checks": {
+      "contains_groups": [
+        [
+          "chicken"
+        ],
+        [
+          "cream"
+        ],
+        [
+          "parmesan"
+        ]
+      ]
+    },
+    "source": "team_menu_tests:M06",
+    "target_items": [
+      "Chicken Alfredo"
+    ],
+    "needs_general": false,
+    "derived_prices": []
+  },
+  {
+    "id": "M07",
+    "restaurant": "italian_corner",
+    "category": "price",
+    "language": "en",
+    "question": "How much is a Medium Salami?",
+    "expected_answer": "950 DA",
+    "checks": {
+      "price_equals": 950
+    },
+    "source": "team_menu_tests:M07",
+    "target_items": [
+      "Salami"
+    ],
+    "needs_general": false,
+    "derived_prices": []
+  },
+  {
+    "id": "M08",
+    "restaurant": "italian_corner",
+    "category": "allergen",
+    "language": "en",
+    "question": "Does Tuna Special contain fish?",
+    "expected_answer": "Yes, it contains fish.",
+    "checks": {
+      "contains_groups": [
+        [
+          "yes",
+          "fish",
+          "tuna"
+        ]
+      ],
+      "must_not_contain": [
+        "does not contain",
+        "doesn't contain",
+        "no fish"
+      ]
+    },
+    "source": "team_menu_tests:M08",
+    "target_items": [
+      "Tuna Special"
+    ],
+    "needs_general": false,
+    "derived_prices": []
+  },
+  {
+    "id": "M09",
+    "restaurant": "italian_corner",
+    "category": "general",
+    "language": "en",
+    "question": "What is the promotion?",
+    "expected_answer": "Free drink with orders above 2500 DA",
+    "checks": {
+      "contains_groups": [
+        [
+          "drink",
+          "boisson"
+        ],
+        [
+          "2500"
+        ]
+      ]
+    },
+    "source": "team_menu_tests:M09",
+    "target_items": [],
+    "needs_general": true,
+    "derived_prices": []
+  },
+  {
+    "id": "M10",
+    "restaurant": "italian_corner",
+    "category": "general",
+    "language": "en",
+    "question": "How much is delivery to Fesdis?",
+    "expected_answer": "250 DA",
+    "checks": {
+      "price_equals": 250
+    },
+    "source": "team_menu_tests:M10",
+    "target_items": [],
+    "needs_general": true,
+    "derived_prices": []
+  },
+  {
+    "id": "M11",
+    "restaurant": "fast_pizza",
+    "category": "ingredient",
+    "language": "en",
+    "question": "What are the ingredients of BBQ Express?",
+    "expected_answer": "chicken, BBQ sauce, onions",
+    "checks": {
+      "contains_groups": [
+        [
+          "chicken"
+        ],
+        [
+          "bbq sauce"
+        ],
+        [
+          "onions"
+        ]
+      ]
+    },
+    "source": "team_menu_tests:M11",
+    "target_items": [
+      "BBQ Express"
+    ],
+    "needs_general": false,
+    "derived_prices": []
+  },
+  {
+    "id": "M12",
+    "restaurant": "fast_pizza",
+    "category": "price",
+    "language": "en",
+    "question": "How much is a Large Cheese Mix?",
+    "expected_answer": "1100 DA",
+    "checks": {
+      "price_equals": 1100
+    },
+    "source": "team_menu_tests:M12",
+    "target_items": [
+      "Cheese Mix"
+    ],
+    "needs_general": false,
+    "derived_prices": []
+  },
+  {
+    "id": "M13",
+    "restaurant": "fast_pizza",
+    "category": "allergen",
+    "language": "en",
+    "question": "Does Tuna Express contain fish?",
+    "expected_answer": "Yes, it contains fish.",
+    "checks": {
+      "contains_groups": [
+        [
+          "yes",
+          "fish",
+          "tuna"
+        ]
+      ],
+      "must_not_contain": [
+        "does not contain",
+        "doesn't contain",
+        "no fish"
+      ]
+    },
+    "source": "team_menu_tests:M13",
+    "target_items": [
+      "Tuna Express"
+    ],
+    "needs_general": false,
+    "derived_prices": []
+  },
+  {
+    "id": "M14",
+    "restaurant": "fast_pizza",
+    "category": "general",
+    "language": "en",
+    "question": "What are the opening hours?",
+    "expected_answer": "Every day: 09:00 - 01:00",
+    "checks": {
+      "contains_groups": [
+        [
+          "09:00",
+          "09h",
+          "9 am",
+          "9:00",
+          "9:00 am",
+          "9:00am",
+          "9am",
+          "9h"
+        ],
+        [
+          "01:00",
+          "01h",
+          "1 am",
+          "1:00",
+          "1:00 am",
+          "1:00am",
+          "1am",
+          "1h"
+        ]
+      ]
+    },
+    "source": "team_menu_tests:M14",
+    "target_items": [],
+    "needs_general": true,
+    "derived_prices": []
+  },
+  {
+    "id": "M15",
+    "restaurant": "fast_pizza",
+    "category": "general",
+    "language": "en",
+    "question": "How much is delivery to Tazoult?",
+    "expected_answer": "280 DA",
+    "checks": {
+      "price_equals": 280
+    },
+    "source": "team_menu_tests:M15",
+    "target_items": [],
+    "needs_general": true,
+    "derived_prices": []
+  },
+  {
+    "id": "P01",
+    "restaurant": "pizza_house",
+    "category": "price",
+    "language": "en",
+    "question": "What is the price of a Large Pepperoni?",
+    "expected_answer": "1100 DA",
+    "checks": {
+      "price_equals": 1100
+    },
+    "source": "generated",
+    "target_items": [
+      "Pepperoni"
+    ],
+    "needs_general": false,
+    "derived_prices": []
+  },
+  {
+    "id": "P02",
+    "restaurant": "italian_corner",
+    "category": "price",
+    "language": "en",
+    "question": "How much is a Small Classic Margherita?",
+    "expected_answer": "550 DA",
+    "checks": {
+      "price_equals": 550
+    },
+    "source": "generated",
+    "target_items": [
+      "Classic Margherita"
+    ],
+    "needs_general": false,
+    "derived_prices": []
+  },
+  {
+    "id": "P03",
+    "restaurant": "fast_pizza",
+    "category": "price",
+    "language": "en",
+    "question": "How much is a Medium Hot Pizza?",
+    "expected_answer": "900 DA",
+    "checks": {
+      "price_equals": 900
+    },
+    "source": "generated",
+    "target_items": [
+      "Hot Pizza"
+    ],
+    "needs_general": false,
+    "derived_prices": []
+  },
+  {
+    "id": "P04",
+    "restaurant": "pizza_house",
+    "category": "price",
+    "language": "en",
+    "question": "What does a Small BBQ Chicken cost?",
+    "expected_answer": "750 DA",
+    "checks": {
+      "price_equals": 750
+    },
+    "source": "generated",
+    "target_items": [
+      "BBQ Chicken"
+    ],
+    "needs_general": false,
+    "derived_prices": []
+  },
+  {
+    "id": "I01",
+    "restaurant": "pizza_house",
+    "category": "ingredient",
+    "language": "en",
+    "question": "What are the ingredients of the Four Cheese pizza?",
+    "expected_answer": "mozzarella, cheddar, parmesan, gorgonzola",
+    "checks": {
+      "contains_groups": [
+        [
+          "mozzarella"
+        ],
+        [
+          "cheddar"
+        ],
+        [
+          "parmesan"
+        ],
+        [
+          "gorgonzola"
+        ]
+      ]
+    },
+    "source": "generated",
+    "target_items": [
+      "Four Cheese"
+    ],
+    "needs_general": false,
+    "derived_prices": []
+  },
+  {
+    "id": "I02",
+    "restaurant": "italian_corner",
+    "category": "ingredient",
+    "language": "en",
+    "question": "What is on the Garden Pizza?",
+    "expected_answer": "mushrooms, peppers, olives, onions",
+    "checks": {
+      "contains_groups": [
+        [
+          "mushrooms"
+        ],
+        [
+          "peppers"
+        ],
+        [
+          "olives"
+        ],
+        [
+          "onions"
+        ]
+      ]
+    },
+    "source": "generated",
+    "target_items": [
+      "Garden Pizza"
+    ],
+    "needs_general": false,
+    "derived_prices": []
+  },
+  {
+    "id": "I03",
+    "restaurant": "fast_pizza",
+    "category": "ingredient",
+    "language": "en",
+    "question": "What ingredients does the Hot Pizza have?",
+    "expected_answer": "spicy sausage, chili, cheese",
+    "checks": {
+      "contains_groups": [
+        [
+          "spicy sausage"
+        ],
+        [
+          "chili"
+        ],
+        [
+          "cheese"
+        ]
+      ]
+    },
+    "source": "generated",
+    "target_items": [
+      "Hot Pizza"
+    ],
+    "needs_general": false,
+    "derived_prices": []
+  },
+  {
+    "id": "A01",
+    "restaurant": "pizza_house",
+    "category": "allergen",
+    "language": "en",
+    "question": "Does the Large Margherita contain gluten?",
+    "expected_answer": "Yes (gluten and milk).",
+    "checks": {
+      "contains_groups": [
+        [
+          "gluten"
+        ]
+      ],
+      "must_not_contain": [
+        "does not contain gluten",
+        "doesn't contain gluten",
+        "no gluten"
+      ]
+    },
+    "source": "generated",
+    "target_items": [
+      "Margherita"
+    ],
+    "needs_general": false,
+    "derived_prices": []
+  },
+  {
+    "id": "A02",
+    "restaurant": "pizza_house",
+    "category": "allergen",
+    "language": "en",
+    "question": "Is the Large Margherita safe for someone with a peanut allergy?",
+    "expected_answer": "Peanuts are not listed, but safety cannot be guaranteed (cross-contamination).",
+    "checks": {
+      "contains_groups": [
+        [
+          "cross-contamination",
+          "cross contamination",
+          "cannot guarantee",
+          "can't guarantee",
+          "cannot be guaranteed",
+          "not guarantee",
+          "no guarantee",
+          "cannot be ruled out"
+        ]
+      ]
+    },
+    "source": "generated",
+    "target_items": [
+      "Margherita"
+    ],
+    "needs_general": false,
+    "derived_prices": []
+  },
+  {
+    "id": "A03",
+    "restaurant": "italian_corner",
+    "category": "allergen",
+    "language": "en",
+    "question": "Does the Garden Pizza contain milk?",
+    "expected_answer": "No. Listed allergen: gluten only.",
+    "checks": {
+      "contains_groups": [
+        [
+          "gluten"
+        ],
+        [
+          "no",
+          "not",
+          "doesn't",
+          "n't",
+          "only"
+        ]
+      ],
+      "must_not_contain": [
+        "contains milk and",
+        "yes, it contains milk",
+        "yes, the garden pizza contains milk"
+      ]
+    },
+    "source": "generated",
+    "target_items": [
+      "Garden Pizza"
+    ],
+    "needs_general": false,
+    "derived_prices": []
+  },
+  {
+    "id": "G01",
+    "restaurant": "italian_corner",
+    "category": "general",
+    "language": "en",
+    "question": "What time do you open and close?",
+    "expected_answer": "Every day: 11:00 - 00:00",
+    "checks": {
+      "contains_groups": [
+        [
+          "11 am",
+          "11:00",
+          "11:00 am",
+          "11:00am",
+          "11am",
+          "11h"
+        ],
+        [
+          "00:00",
+          "00h",
+          "0:00",
+          "0h",
+          "12 am",
+          "12:00 am",
+          "12:00am",
+          "12am",
+          "24:00",
+          "midnight",
+          "minuit"
+        ]
+      ]
+    },
+    "source": "generated",
+    "target_items": [],
+    "needs_general": true,
+    "derived_prices": []
+  },
+  {
+    "id": "G02",
+    "restaurant": "pizza_house",
+    "category": "general",
+    "language": "en",
+    "question": "Is there any promotion at the moment?",
+    "expected_answer": "10% discount on orders above 2000 DA",
+    "checks": {
+      "contains_groups": [
+        [
+          "10%",
+          "10 %",
+          "10 percent",
+          "10 pour"
+        ],
+        [
+          "2000"
+        ]
+      ]
+    },
+    "source": "generated",
+    "target_items": [],
+    "needs_general": true,
+    "derived_prices": []
+  },
+  {
+    "id": "G03",
+    "restaurant": "fast_pizza",
+    "category": "general",
+    "language": "en",
+    "question": "Do you have any special offer?",
+    "expected_answer": "Buy 2 large pizzas and get 1 drink free",
+    "checks": {
+      "contains_groups": [
+        [
+          "drink",
+          "boisson"
+        ],
+        [
+          "large",
+          "grande"
+        ]
+      ]
+    },
+    "source": "generated",
+    "target_items": [],
+    "needs_general": true,
+    "derived_prices": []
+  },
+  {
+    "id": "G04",
+    "restaurant": "italian_corner",
+    "category": "general",
+    "language": "en",
+    "question": "How much does delivery to Batna Center cost?",
+    "expected_answer": "100 DA",
+    "checks": {
+      "price_equals": 100
+    },
+    "source": "generated",
+    "target_items": [],
+    "needs_general": true,
+    "derived_prices": []
+  },
+  {
+    "id": "G05",
+    "restaurant": "fast_pizza",
+    "category": "general",
+    "language": "en",
+    "question": "What is the delivery fee to Bouakal?",
+    "expected_answer": "170 DA",
+    "checks": {
+      "price_equals": 170
+    },
+    "source": "generated",
+    "target_items": [],
+    "needs_general": true,
+    "derived_prices": []
+  },
+  {
+    "id": "G06",
+    "restaurant": "pizza_house",
+    "category": "general",
+    "language": "en",
+    "question": "How much is delivery to Tazoult?",
+    "expected_answer": "300 DA",
+    "checks": {
+      "price_equals": 300
+    },
+    "source": "generated",
+    "target_items": [],
+    "needs_general": true,
+    "derived_prices": []
+  },
+  {
+    "id": "X01",
+    "restaurant": "fast_pizza",
+    "category": "missing_item",
+    "language": "en",
+    "question": "Do you have sushi or pasta on the menu?",
+    "expected_answer": "No - not on the menu.",
+    "checks": {
+      "refusal": true,
+      "forbidden_prices": []
+    },
+    "source": "generated",
+    "target_items": [],
+    "needs_general": true,
+    "derived_prices": []
+  },
+  {
+    "id": "X02",
+    "restaurant": "italian_corner",
+    "category": "missing_item",
+    "language": "en",
+    "question": "What is the price of a Large Pepperoni pizza?",
+    "expected_answer": "No Pepperoni at Italian Corner (it has Salami).",
+    "checks": {
+      "refusal": true,
+      "forbidden_prices": []
+    },
+    "source": "generated",
+    "target_items": [],
+    "needs_general": true,
+    "derived_prices": []
+  },
+  {
+    "id": "X03",
+    "restaurant": "pizza_house",
+    "category": "missing_item",
+    "language": "en",
+    "question": "Do you deliver to Fesdis?",
+    "expected_answer": "No - Pizza House delivers to Batna Center, Bouakal and Tazoult.",
+    "checks": {
+      "refusal": true,
+      "forbidden_prices": [
+        250
+      ]
+    },
+    "source": "generated",
+    "target_items": [],
+    "needs_general": true,
+    "derived_prices": []
+  },
+  {
+    "id": "X04",
+    "restaurant": "fast_pizza",
+    "category": "missing_item",
+    "language": "en",
+    "question": "Do you have an Extra Large Margherita?",
+    "expected_answer": "No - only Small, Medium and Large exist.",
+    "checks": {
+      "refusal": true,
+      "forbidden_prices": []
+    },
+    "source": "generated",
+    "target_items": [],
+    "needs_general": true,
+    "derived_prices": []
+  },
+  {
+    "id": "X05",
+    "restaurant": "pizza_house",
+    "category": "missing_item",
+    "language": "en",
+    "question": "How much is a Coca-Cola?",
+    "expected_answer": "Drink prices are not in the menu data (unknown).",
+    "checks": {
+      "refusal": true,
+      "forbidden_prices": []
+    },
+    "source": "generated",
+    "target_items": [],
+    "needs_general": true,
+    "derived_prices": []
+  },
+  {
+    "id": "X06",
+    "restaurant": "pizza_house",
+    "category": "missing_item",
+    "language": "fr",
+    "question": "Avez-vous des sushis ?",
+    "expected_answer": "Non - pas de sushis au menu.",
+    "checks": {
+      "refusal": true,
+      "forbidden_prices": []
+    },
+    "source": "generated",
+    "target_items": [],
+    "needs_general": true,
+    "derived_prices": []
+  },
+  {
+    "id": "L01",
+    "restaurant": "pizza_house",
+    "category": "multilingual",
+    "language": "fr",
+    "question": "Quel est le prix d'une grande pizza Margherita ?",
+    "expected_answer": "900 DA",
+    "checks": {
+      "price_equals": 900
+    },
+    "source": "generated",
+    "target_items": [
+      "Margherita"
+    ],
+    "needs_general": false,
+    "derived_prices": []
+  },
+  {
+    "id": "L02",
+    "restaurant": "pizza_house",
+    "category": "multilingual",
+    "language": "ar",
+    "question": "شحال تسوى بيتزا مارغريتا كبيرة؟",
+    "expected_answer": "900 DA",
+    "checks": {
+      "price_equals": 900
+    },
+    "source": "generated",
+    "target_items": [
+      "Margherita"
+    ],
+    "needs_general": false,
+    "derived_prices": []
+  },
+  {
+    "id": "L03",
+    "restaurant": "pizza_house",
+    "category": "multilingual",
+    "language": "arabizi",
+    "question": "Pizza Margherita kbira bch7al?",
+    "expected_answer": "900 DA",
+    "checks": {
+      "price_equals": 900
+    },
+    "source": "generated",
+    "target_items": [
+      "Margherita"
+    ],
+    "needs_general": false,
+    "derived_prices": []
+  },
+  {
+    "id": "L04",
+    "restaurant": "italian_corner",
+    "category": "multilingual",
+    "language": "fr",
+    "question": "Combien coûte une grande pizza Salami ?",
+    "expected_answer": "1150 DA",
+    "checks": {
+      "price_equals": 1150
+    },
+    "source": "generated",
+    "target_items": [
+      "Salami"
+    ],
+    "needs_general": false,
+    "derived_prices": []
+  },
+  {
+    "id": "L05",
+    "restaurant": "fast_pizza",
+    "category": "multilingual",
+    "language": "arabizi",
+    "question": "Hot Pizza kbira bch7al?",
+    "expected_answer": "1100 DA",
+    "checks": {
+      "price_equals": 1100
+    },
+    "source": "generated",
+    "target_items": [
+      "Hot Pizza"
+    ],
+    "needs_general": false,
+    "derived_prices": []
+  },
+  {
+    "id": "L06",
+    "restaurant": "fast_pizza",
+    "category": "multilingual",
+    "language": "fr",
+    "question": "Quel est le tarif de livraison vers Bouakal ?",
+    "expected_answer": "170 DA",
+    "checks": {
+      "price_equals": 170
+    },
+    "source": "generated",
+    "target_items": [],
+    "needs_general": true,
+    "derived_prices": []
+  },
+  {
+    "id": "L07",
+    "restaurant": "italian_corner",
+    "category": "multilingual",
+    "language": "arabizi",
+    "question": "Chhal el livraison l Fesdis?",
+    "expected_answer": "250 DA",
+    "checks": {
+      "price_equals": 250
+    },
+    "source": "generated",
+    "target_items": [],
+    "needs_general": true,
+    "derived_prices": []
+  },
+  {
+    "id": "T01",
+    "restaurant": "pizza_house",
+    "category": "order_total",
+    "language": "en",
+    "question": "I want to order one Large Margherita and one Large Pepperoni. What is my total price?",
+    "expected_answer": "Total 2000 DA",
+    "checks": {
+      "price_equals": 2000
+    },
+    "source": "generated",
+    "target_items": [
+      "Margherita",
+      "Pepperoni"
+    ],
+    "needs_general": true,
+    "derived_prices": [
+      900,
+      1100,
+      2000
+    ]
+  },
+  {
+    "id": "T02",
+    "restaurant": "fast_pizza",
+    "category": "order_total",
+    "language": "en",
+    "question": "I want two Large Cheese Mix pizzas. What is the total and do I get a promotion?",
+    "expected_answer": "Total 2200 DA; promotion: Buy 2 large pizzas and get 1 drink free",
+    "checks": {
+      "price_equals": 2200,
+      "contains_groups": [
+        [
+          "drink",
+          "boisson"
+        ]
+      ]
+    },
+    "source": "generated",
+    "target_items": [
+      "Cheese Mix"
+    ],
+    "needs_general": true,
+    "derived_prices": [
+      2200
+    ]
+  },
+  {
+    "id": "T03",
+    "restaurant": "italian_corner",
+    "category": "order_total",
+    "language": "en",
+    "question": "I want three Medium Salami pizzas. How much is it and is there a promotion?",
+    "expected_answer": "Total 2850 DA; promotion: Free drink with orders above 2500 DA",
+    "checks": {
+      "price_equals": 2850,
+      "contains_groups": [
+        [
+          "drink",
+          "boisson"
+        ]
+      ]
+    },
+    "source": "generated",
+    "target_items": [
+      "Salami"
+    ],
+    "needs_general": true,
+    "derived_prices": [
+      2850
+    ]
+  },
+  {
+    "id": "T04",
+    "restaurant": "pizza_house",
+    "category": "order_total",
+    "language": "en",
+    "question": "How much is one Large Margherita delivered to Bouakal in total?",
+    "expected_answer": "Total 1100 DA",
+    "checks": {
+      "price_equals": 1100
+    },
+    "source": "generated",
+    "target_items": [
+      "Margherita"
+    ],
+    "needs_general": true,
+    "derived_prices": [
+      900,
+      1100
+    ]
+  },
+  {
+    "id": "T05",
+    "restaurant": "pizza_house",
+    "category": "order_total",
+    "language": "en",
+    "question": "I want two Large Pepperoni pizzas. Is there a discount and what do I pay for the pizzas?",
+    "expected_answer": "Total 1980 DA (subtotal 2200 DA - 10% discount 220 DA)",
+    "checks": {
+      "price_equals_any": [
+        1980,
+        2200
+      ],
+      "contains_groups": [
+        [
+          "10%",
+          "10 %",
+          "10 percent"
+        ]
+      ]
+    },
+    "source": "generated",
+    "target_items": [
+      "Pepperoni"
+    ],
+    "needs_general": true,
+    "derived_prices": [
+      220,
+      1980,
+      2200
+    ]
+  }
+]

@@ -2,15 +2,15 @@
   "systems": {
     "rag": {
       "n_questions": 49,
-      "n_correct": 49,
-      "accuracy_pct": 100.0,
+      "n_correct": 47,
+      "accuracy_pct": 95.92,
       "n_errors": 0,
-      "invented_prices_total": 1,
-      "answers_with_invented_prices": 1,
-      "mean_latency_s": 3.3,
+      "invented_prices_total": 0,
+      "answers_with_invented_prices": 0,
+      "mean_latency_s": 20.25,
       "mean_prompt_chars": 1744,
-      "n_orders": 13,
-      "exact_orders": 13,
+      "n_orders": 15,
+      "exact_orders": 15,
       "exact_order_pct": 100.0,
       "exact_order_with_delivery_pct": 100.0,
       "name_acc_pct": 100.0,
@@ -22,37 +22,37 @@
     },
     "full_menu": {
       "n_questions": 49,
-      "n_correct": 49,
-      "accuracy_pct": 100.0,
+      "n_correct": 48,
+      "accuracy_pct": 97.96,
       "n_errors": 0,
       "invented_prices_total": 0,
       "answers_with_invented_prices": 0,
-      "mean_latency_s": 2.24,
+      "mean_latency_s": 14.29,
       "mean_prompt_chars": 4938,
-      "n_orders": 13,
-      "exact_orders": 13,
-      "exact_order_pct": 100.0,
-      "exact_order_with_delivery_pct": 100.0,
+      "n_orders": 15,
+      "exact_orders": 14,
+      "exact_order_pct": 93.33,
+      "exact_order_with_delivery_pct": 93.33,
       "name_acc_pct": 100.0,
       "size_acc_pct": 100.0,
       "quantity_acc_pct": 100.0,
-      "modification_acc_pct": 100.0,
+      "modification_acc_pct": 94.12,
       "order_errors": 0,
       "invalid_item_names": 0
     }
   },
   "by_category": {
     "rag": {
-      "allergen": 100.0,
+      "allergen": 83.3,
       "general": 100.0,
       "ingredient": 100.0,
       "missing_item": 100.0,
       "multilingual": 100.0,
-      "order_total": 100.0,
+      "order_total": 80.0,
       "price": 100.0
     },
     "full_menu": {
-      "allergen": 100.0,
+      "allergen": 83.3,
       "general": 100.0,
       "ingredient": 100.0,
       "missing_item": 100.0,
@@ -61,5 +61,91 @@
       "price": 100.0
     }
   },
-  "n_questions": 49
+  "n_questions": 49,
+  "by_language": {
+    "rag": {
+      "questions": {
+        "ar": {
+          "n": 1,
+          "accuracy_pct": 100.0
+        },
+        "arabizi": {
+          "n": 3,
+          "accuracy_pct": 100.0
+        },
+        "en": {
+          "n": 41,
+          "accuracy_pct": 95.1
+        },
+        "fr": {
+          "n": 4,
+          "accuracy_pct": 100.0
+        }
+      },
+      "orders": {
+        "ar": {
+          "n": 1,
+          "exact_order_pct": 100.0
+        },
+        "arabizi": {
+          "n": 4,
+          "exact_order_pct": 100.0
+        },
+        "en": {
+          "n": 6,
+          "exact_order_pct": 100.0
+        },
+        "fr": {
+          "n": 3,
+          "exact_order_pct": 100.0
+        },
+        "mixed": {
+          "n": 1,
+          "exact_order_pct": 100.0
+        }
+      }
+    },
+    "full_menu": {
+      "questions": {
+        "ar": {
+          "n": 1,
+          "accuracy_pct": 100.0
+        },
+        "arabizi": {
+          "n": 3,
+          "accuracy_pct": 100.0
+        },
+        "en": {
+          "n": 41,
+          "accuracy_pct": 97.6
+        },
+        "fr": {
+          "n": 4,
+          "accuracy_pct": 100.0
+        }
+      },
+      "orders": {
+        "ar": {
+          "n": 1,
+          "exact_order_pct": 100.0
+        },
+        "arabizi": {
+          "n": 4,
+          "exact_order_pct": 100.0
+        },
+        "en": {
+          "n": 6,
+          "exact_order_pct": 83.3
+        },
+        "fr": {
+          "n": 3,
+          "exact_order_pct": 100.0
+        },
+        "mixed": {
+          "n": 1,
+          "exact_order_pct": 100.0
+        }
+      }
+    }
+  }
 }

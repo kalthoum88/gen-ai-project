@@ -1,0 +1,64 @@
+{
+  "n_questions": 10,
+  "systems": {
+    "full_menu": {
+      "runs_total": 30,
+      "api_errors": 0,
+      "runs_scored": 30,
+      "accuracy_pct": 100.0,
+      "invented_prices_total": 0,
+      "mean_prompt_chars": 13186,
+      "mean_latency_s": 131.61
+    },
+    "rag": {
+      "runs_total": 30,
+      "api_errors": 0,
+      "runs_scored": 30,
+      "accuracy_pct": 80.0,
+      "invented_prices_total": 0,
+      "mean_prompt_chars": 2229,
+      "mean_latency_s": 58.5,
+      "retrieval_hit_pct": 70.0
+    }
+  },
+  "by_language": {
+    "full_menu": {
+      "ar": 100.0,
+      "arabizi": 100.0,
+      "en": 100.0,
+      "fr": 100.0
+    },
+    "rag": {
+      "ar": 100.0,
+      "arabizi": 0.0,
+      "en": 85.7,
+      "fr": 100.0
+    }
+  },
+  "by_question": {
+    "full_menu": {
+      "C01": 100.0,
+      "C02": 100.0,
+      "C03": 100.0,
+      "C04": 100.0,
+      "C05": 100.0,
+      "C06": 100.0,
+      "C07": 100.0,
+      "C08": 100.0,
+      "C09": 100.0,
+      "C10": 100.0
+    },
+    "rag": {
+      "C01": 100.0,
+      "C02": 100.0,
+      "C03": 0.0,
+      "C04": 100.0,
+      "C05": 0.0,
+      "C06": 100.0,
+      "C07": 100.0,
+      "C08": 100.0,
+      "C09": 100.0,
+      "C10": 100.0
+    }
+  }
+}

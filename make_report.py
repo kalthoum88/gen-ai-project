@@ -1,4 +1,4 @@
-"""Builds docs/results_report.pdf (two pages)  (NEW FILE - Task 5).
+"""Builds docs/results_report.pdf (two pages maximum).
 
     python make_report.py
 
@@ -16,7 +16,6 @@ from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import cm
-from evaluation import describe_results as discussion  # same text as the notebook
 from reportlab.platypus import Image, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
 ROOT = Path(__file__).resolve().parent
@@ -46,82 +45,106 @@ def _fmt(system_data, key, suffix=""):
     return "-" if v is None else f"{v}{suffix}"
 
 
+def _load(path):
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+
+
+def _discussion(summary: dict, cross: dict | None) -> str:
+    """Discussion based on measured accuracy, prompt size and end-to-end latency."""
+    r, f = summary["systems"]["rag"], summary["systems"]["full_menu"]
+    txt = (f"<b>One restaurant:</b> RAG {r['n_correct']}/{r['n_questions']} vs Full-Menu {f['n_correct']}/{f['n_questions']} questions, "
+           f"exact orders {r['exact_orders']}/{r['n_orders']} vs {f['exact_orders']}/{f['n_orders']}: a difference of one case, "
+           f"which is not a real gap. Invented prices: RAG {r['invented_prices_total']}, Full-Menu {f['invented_prices_total']}. ")
+    if cross:
+        cr, cf = cross["systems"]["rag"], cross["systems"]["full_menu"]
+        ratio = cf["mean_prompt_chars"] / cr["mean_prompt_chars"]
+        txt += (f"<b>Three restaurants (the question of the handout):</b> Full-Menu {cf['accuracy_pct']:.0f} % vs RAG {cr['accuracy_pct']:.0f} %; "
+                f"RAG retrieved every needed document in {cr.get('retrieval_hit_pct', 0):.0f} % of its runs. Pasting the three menus "
+                f"({cf['mean_prompt_chars']:,} characters) wins; RAG only gives a prompt {ratio:.1f} times shorter ({cr['mean_prompt_chars']:,}). "
+                "With 3 x 15 items the whole corpus fits in the prompt, so retrieval is not justified at this size. "
+                f"Mean end-to-end latency was {cr['mean_latency_s']:.2f} s for RAG and {cf['mean_latency_s']:.2f} s for Full-Menu.")
+    return txt
+
+
 def build() -> Path:
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    summary = json.loads(SUMMARY.read_text(encoding="utf-8")) if SUMMARY.exists() else None
+    summary, cross = _load(SUMMARY), _load(ROOT / "results" / "cross_summary.json")
     dataset = json.loads((ROOT / "tests" / "eval_dataset.json").read_text(encoding="utf-8"))
     cats = {}
     for q in dataset:
         cats[q["category"]] = cats.get(q["category"], 0) + 1
 
-    s = [Paragraph("RAG vs Full-Menu Prompting - Results Report", H1),
-         Paragraph("Pizza AI multilingual ordering assistant - Generative AI university project", SMALL),
-         Paragraph("1. Objective and methods", H2),
-         Paragraph("The project answers menu questions with a <b>RAG</b> pipeline (multilingual sentence embeddings, top-3 retrieval, "
-                   "Gemini). This work adds <b>Full-Menu prompting</b>: the complete menu of the selected restaurant is placed in the "
-                   "prompt, with no retrieval. Both systems use the same restaurants.json, the same Gemini model, the same answer rules "
-                   "and the same questions; only the context differs. Orders are extracted as JSON by both systems from identical "
-                   "conversations.", B),
+    s = [Paragraph("Pizza AI ordering assistant - Results sheet", H1),
+         Paragraph("Generative AI mini-project - multilingual (French, darja in Arabic script and Arabizi) pizzeria assistant", SMALL),
+         Paragraph("1. Architecture and technical choices", H2),
+         Paragraph("<b>Flow:</b> Streamlit interface &rarr; choice of restaurant &rarr; context (<b>RAG</b>: multilingual embeddings "
+                   "paraphrase-multilingual-MiniLM-L12-v2 and top-3 retrieval, <b>or Full-Menu</b>: the complete menu in the prompt) &rarr; "
+                   "Gemini (gemini-3.1-flash-lite) answers and extracts the order as JSON &rarr; Python engine and Pydantic validate it, "
+                   "refuse any item absent from the menu and compute the total &rarr; recap and explicit confirmation &rarr; JSON ticket.", B),
+         Paragraph("<b>Choices:</b> (1) the total is computed by Python code, never by the LLM, so arithmetic errors cannot come from the model; "
+                   "(2) Pydantic validation rejects unknown pizzas, sizes and ingredients; (3) a multilingual embedding model, because the "
+                   "questions mix French, Arabic script and Arabizi; (4) a free-tier Gemini model, so the project costs nothing; "
+                   "(5) the Full-Menu variant exists to test whether RAG is useful at all, as the handout asks.", B),
          Paragraph("2. Evaluation protocol", H2),
-         Paragraph(f"<b>Dataset:</b> {len(dataset)} questions generated from restaurants.json ("
-                   + ", ".join(f"{k}: {v}" for k, v in sorted(cats.items())) + "), including French, Arabic-script and Arabizi questions; "
-                   "plus the team's order conversations (O03 and O05 excluded because their expected orders are invalid/ambiguous). "
-                   "<b>Answer accuracy</b> = questions passing all deterministic checks / total (API errors count as wrong). "
-                   "<b>Exact orders</b> = orders whose pizza names, sizes, quantities and removed ingredients all match. "
-                   "<b>Invented prices</b> = prices in an answer that do not exist for that restaurant in restaurants.json "
-                   "(derived totals of the question are allowed); target 0.", B),
-         Paragraph("3. Results", H2)]
+         Paragraph(f"<b>Test sets:</b> {len(dataset)} menu questions on one restaurant (" + ", ".join(f"{k} {v}" for k, v in sorted(cats.items())) +
+                   "), 15 order conversations (9 of them in French, darja or a mix) and 10 hand-written questions that name no restaurant "
+                   "(<i>cross-restaurant</i>, 3 runs each). <b>Answer accuracy</b> = questions passing all deterministic checks / total. "
+                   "<b>Exact orders</b> = tickets whose pizzas, sizes, quantities and removed ingredients all match the expected ticket. "
+                   "<b>Invented prices</b> = prices absent from restaurants.json for that restaurant (target 0). API errors are never counted "
+                   "as wrong answers in the cross experiment and are reported separately.", B),
+         Paragraph("3. Measurements", H2)]
 
     if summary is None:
-        s += [Paragraph("<b>PENDING - experiment not executed yet.</b> No Gemini API key was available when this report was generated, "
-                        "so no result is shown and none has been invented. Run <font face='Courier'>python evaluation.py --run</font> "
-                        "and then <font face='Courier'>python make_report.py</font> to regenerate this page with the real measurements.", PENDING)]
+        s += [Paragraph("<b>PENDING - experiment not executed yet.</b> Run <font face='Courier'>python evaluation.py --run</font>, "
+                        "<font face='Courier'>python cross_eval.py --run</font> and then <font face='Courier'>python make_report.py</font>.", PENDING)]
     else:
         r, f = summary["systems"].get("rag", {}), summary["systems"].get("full_menu", {})
         rows = [["Metric", "RAG", "Full-Menu"],
-                ["Answer accuracy", _fmt(r, "accuracy_pct", " %"), _fmt(f, "accuracy_pct", " %")],
-                ["Correct / total", f"{r.get('n_correct', '-')}/{r.get('n_questions', '-')}", f"{f.get('n_correct', '-')}/{f.get('n_questions', '-')}"],
-                ["Exact orders", _fmt(r, "exact_order_pct", " %"), _fmt(f, "exact_order_pct", " %")],
-                ["Name / size / qty / modif. accuracy",
-                 " / ".join(_fmt(r, k) for k in ("name_acc_pct", "size_acc_pct", "quantity_acc_pct", "modification_acc_pct")),
-                 " / ".join(_fmt(f, k) for k in ("name_acc_pct", "size_acc_pct", "quantity_acc_pct", "modification_acc_pct"))],
+                [f"Answer accuracy, one restaurant ({r.get('n_questions', '-')} questions)", f"{_fmt(r, 'accuracy_pct', ' %')} ({r.get('n_correct')}/{r.get('n_questions')})",
+                 f"{_fmt(f, 'accuracy_pct', ' %')} ({f.get('n_correct')}/{f.get('n_questions')})"],
+                [f"Exact orders ({r.get('n_orders', '-')} conversations)", f"{_fmt(r, 'exact_order_pct', ' %')} ({r.get('exact_orders')}/{r.get('n_orders')})",
+                 f"{_fmt(f, 'exact_order_pct', ' %')} ({f.get('exact_orders')}/{f.get('n_orders')})"],
                 ["Invented prices (target 0)", _fmt(r, "invented_prices_total"), _fmt(f, "invented_prices_total")],
-                ["API errors", _fmt(r, "n_errors"), _fmt(f, "n_errors")],
-                ["Mean latency / prompt size", f"{_fmt(r, 'mean_latency_s', ' s')} / {_fmt(r, 'mean_prompt_chars', ' ch')}",
-                 f"{_fmt(f, 'mean_latency_s', ' s')} / {_fmt(f, 'mean_prompt_chars', ' ch')}"]]
-        s += [_table(rows, [7 * cm, 5 * cm, 5 * cm]), Spacer(1, 4)]
-        for fig, w in (("fig_overall_metrics.png", 16.5 * cm), ("fig_accuracy_by_category.png", 14 * cm)):
-            path = ROOT / "results" / fig
-            if path.exists():
-                s.append(Image(str(path), width=w, height=w * (0.31 if "overall" in fig else 0.4)))
-        s += [Paragraph("4. Discussion (computed from the measurements)", H2), Paragraph(discussion(summary), B)]
+                ["API errors (main experiment)", _fmt(r, "n_errors"), _fmt(f, "n_errors")],
+                ["Mean end-to-end latency, one restaurant (s)", _fmt(r, "mean_latency_s"), _fmt(f, "mean_latency_s")]]
+        if cross:
+            cr, cf = cross["systems"]["rag"], cross["systems"]["full_menu"]
+            rows += [[f"Cross-restaurant accuracy ({cr['runs_scored']} runs)", f"{cr['accuracy_pct']} %", f"{cf['accuracy_pct']} %"],
+                     ["Mean end-to-end latency, three restaurants (s)", _fmt(cr, "mean_latency_s"), _fmt(cf, "mean_latency_s")],
+                     ["Mean prompt size, one restaurant / three (characters)", f"{r.get('mean_prompt_chars'):,} / {cr['mean_prompt_chars']:,}",
+                      f"{f.get('mean_prompt_chars'):,} / {cf['mean_prompt_chars']:,}"]]
+        s += [_table(rows, [8.2 * cm, 4.6 * cm, 4.6 * cm]), Spacer(1, 3)]
+        bl = summary.get("by_language")
+        if bl:
+            names = {"en": "English", "fr": "French", "arabizi": "Arabizi", "ar": "Arabic script", "mixed": "Mixed"}
+            rows = [["Language", "Questions n", "RAG %", "Full-Menu %", "Orders n", "RAG exact %", "Full-Menu exact %"]]
+            for lg in ("en", "fr", "arabizi", "ar", "mixed"):
+                q = {k: bl[k]["questions"].get(lg) for k in ("rag", "full_menu")}
+                o = {k: bl[k]["orders"].get(lg) for k in ("rag", "full_menu")}
+                if not (q["rag"] or o["rag"]):
+                    continue
+                rows.append([names[lg], q["rag"]["n"] if q["rag"] else "-", q["rag"]["accuracy_pct"] if q["rag"] else "-",
+                             q["full_menu"]["accuracy_pct"] if q["full_menu"] else "-", o["rag"]["n"] if o["rag"] else "-",
+                             o["rag"]["exact_order_pct"] if o["rag"] else "-", o["full_menu"]["exact_order_pct"] if o["full_menu"] else "-"])
+            s += [_table(rows, [3 * cm, 2.4 * cm, 1.9 * cm, 2.4 * cm, 2 * cm, 2.6 * cm, 3.1 * cm]),
+                  Paragraph("Per-language figures rest on very few cases (Arabic script: 1 question and 1 order); they are indicative only.", SMALL)]
+        s += [Paragraph("4. Discussion", H2), Paragraph(_discussion(summary, cross), B)]
 
-    # dataset table (real data from tests/eval_dataset.json)
-    example = {}
-    for q in dataset:
-        example.setdefault(q["category"], q)
-    rows = [["Category", "N", "Example question (restaurant)"]]
-    for cat in sorted(cats):
-        q = example[cat]
-        rows.append([cat, str(cats[cat]), Paragraph(f"{q['question']} <i>({q['restaurant']})</i>", SMALL)])
-    s += [Paragraph("Evaluation dataset", H2), _table(rows, [3.2 * cm, 1 * cm, 13 * cm]),
-          Paragraph("Dataset issues found and handled (never silently edited): order test <b>O03</b> expects 'no onions' on Pizza House "
-                    "<i>Chicken</i>, which has no onions; order test <b>O05</b> never states the Margherita size. Both are excluded from "
-                    "scoring and reported. Expected answers for the 49 questions are derived from restaurants.json, and unit tests check "
-                    "that every reference answer passes its own checks.", SMALL),
-          Paragraph("Reproduction", H2),
-          Paragraph("<font face='Courier'>pip install -r requirements.txt</font> &rarr; set GOOGLE_API_KEY &rarr; "
-                    "<font face='Courier'>python evaluation.py --run</font> (about 186 Gemini calls) &rarr; "
-                    "<font face='Courier'>python make_report.py</font>. Offline unit tests: <font face='Courier'>pytest tests -q</font>.", B),
-          Paragraph("5. Failure analysis and limitations", H2),
-          Paragraph("Real failure cases are listed in <font face='Courier'>failure_analysis.md</font> (generated from the executed run). "
-                    "Limitations: one run per question (Gemini is stochastic), a 49-question dataset, rule-based answer checks, "
-                    "a price detector that treats 1-2 digit numbers without currency as quantities, and RAG top-k fixed at 3 as in the "
-                    "original project. Results apply to this model (gemini-3.1-flash-lite) and these three 15-item menus.", B),
-          Paragraph("6. AI assistant usage declaration", H2),
-          Paragraph("An AI assistant (Claude, Anthropic) helped to design and write the code, tests, notebook and documentation. "
-                    "The student reviewed the code and is responsible for the submitted work. All reported numbers are produced by "
-                    "running the code, never typed by hand.", B)]
+    s += [Paragraph("5. Failure analysis (three real cases, details in docs/FAILURE_ANALYSIS.md)", H2),
+          Paragraph("<b>T04, RAG:</b> a Large Margherita delivered to Bouakal was quoted 1050 DA instead of 1100: the fee of another zone (150) was used. "
+                    "That price exists in the corpus, so the invented-price counter stayed at 0. "
+                    "<b>C03, RAG (3 runs out of 3):</b> asked who delivers cheapest to Bouakal, the top-5 held no Fast Pizza document, so it answered "
+                    "Italian Corner, 180 DA, instead of Fast Pizza, 170 DA. "
+                    "<b>O03, Full-Menu:</b> it extracted \"remove onions\" for a Chicken pizza that has no onions; the order engine rejects this, "
+                    "but the evaluation scores the raw extraction.", B),
+          Paragraph("6. Limits", H2),
+          Paragraph("Answer checks are keyword based and do not verify the language of the reply. 41 of the 49 questions are in English. The main "
+                    "experiment ran each question once (Gemini is stochastic); the cross experiment ran three times. Five order conversations were "
+                    "rewritten in darja or French after the first evaluation (expected tickets unchanged); orders O03 and O05 were corrected, not removed. "
+                    "Latency is end-to-end pipeline time measured with time.perf_counter(); it includes preprocessing/retrieval, prompt construction, generation and any retry/backoff waits. It is not model-only latency. Retry attempts are not logged separately; final API errors were 0 in the recorded main and cross-restaurant runs. Results hold for this model and these three 15-item menus.", B),
+          Paragraph("7. AI assistant usage", H2),
+          Paragraph("AI assistants (Claude, Anthropic, and ChatGPT, OpenAI) were used on this project; the full declaration is in the README. The team reviewed the code, "
+                    "and every reported number comes from running the code.", B)]
 
     doc = SimpleDocTemplate(str(OUT), pagesize=A4, leftMargin=1.8 * cm, rightMargin=1.8 * cm, topMargin=1.5 * cm, bottomMargin=1.4 * cm,
                             title="RAG vs Full-Menu - Results Report", author="Pizza AI project")

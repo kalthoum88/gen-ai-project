@@ -1,4 +1,4 @@
-"""Full-Menu prompting (NEW FILE - Task 1).
+"""Full-Menu prompting.
 
 Alternative to the RAG pipeline in src/rag.py.  Instead of retrieving the
 top-k documents with embeddings, the COMPLETE menu of the selected restaurant

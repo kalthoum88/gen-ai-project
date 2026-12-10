@@ -1,4 +1,4 @@
-"""Price validation against data/restaurants.json.  (NEW FILE - Task 2 / Task 4)
+"""Price validation against data/restaurants.json.
 
 Pure Python (no API, no heavy dependencies).  It is used by:
   * evaluation.py  -> the "Invented Prices" metric (target: ZERO)

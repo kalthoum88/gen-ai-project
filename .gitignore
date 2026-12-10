@@ -1,4 +1,3 @@
-@'
 __pycache__/
 *.py[cod]
 .venv/
@@ -6,5 +5,5 @@ venv/
 .env
 .env.*
 .vscode/
+.pytest_cache/
 *.log
-'@ | Set-Content .gitignore

@@ -1,4 +1,4 @@
-"""Test setup (NEW FILE).
+"""Test setup.
 
 * Puts the project root on sys.path so `import src...` and `import evaluation` work.
 * If sentence-transformers / google-genai are NOT installed (e.g. on a laptop without the
@@ -36,3 +36,8 @@ def _install_stubs() -> None:
 
 
 _install_stubs()
+
+
+# tests/manual/*.py are demo scripts (they print results, some call the Gemini API).
+# Run them one by one, e.g. `python tests/manual/test_engine.py`; pytest must not collect them.
+collect_ignore_glob = ["manual/*"]

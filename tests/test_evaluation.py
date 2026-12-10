@@ -102,12 +102,11 @@ def test_parse_order_json_handles_fences():
         pass
 
 
-def test_known_order_test_issues_are_detected_and_excluded():
+def test_all_order_tests_are_valid_and_scored():
     problems = ev.validate_order_tests(json.load(open(ev.ORDER_TESTS_PATH, encoding="utf-8")), R)
-    assert "O03" in problems
+    assert problems == {}
     usable, excluded = ev.load_order_tests()
-    assert set(excluded) == {"O03", "O05"} and len(usable) == 13
-    assert len(ev.load_order_tests(exclude_known_issues=False)[0]) == 15
+    assert excluded == {} and len(usable) == 15
 
 
 # ---------- full pipeline with FAKE systems (checks the plumbing, not the LLMs) ----------
@@ -134,7 +133,7 @@ def test_full_pipeline_with_fake_systems():
                 patch.object(ev, "run_full_menu_question", _fake_qa("full")), \
                 patch.object(ev, "run_rag_order", _fake_order), patch.object(ev, "run_full_menu_order", _fake_order):
             stats = ev.run_experiment(sleep_s=0, verbose=False)
-            assert stats["errors"] == 0 and stats["calls"] == 2 * 49 + 2 * 13
+            assert stats["errors"] == 0 and stats["calls"] == 2 * 49 + 2 * 15
             assert ev.run_experiment(sleep_s=0, verbose=False)["calls"] == 0        # resume skips finished work
             qa, orders = ev.score_results()
             summary = ev.summarize(qa, orders)

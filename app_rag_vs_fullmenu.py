@@ -1,4 +1,4 @@
-"""Stand-alone demo: RAG vs Full-Menu + validated ordering  (NEW FILE - Task 4).
+"""Stand-alone demo: RAG vs Full-Menu + validated ordering.
 
 Run from the project root:   streamlit run app_rag_vs_fullmenu.py
 

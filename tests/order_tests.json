@@ -1,337 +1,354 @@
 [
-    {
-        "id": "O01",
-        "conversation": [
-            "I want one Margherita from Pizza House.",
-            "Large size.",
-            "Deliver to Batna Center. My phone is 0550000001."
-        ],
-        "expected_order": {
-            "restaurant": "pizza_house",
-            "items": [
-                {
-                    "name": "Margherita",
-                    "size": "Large",
-                    "quantity": 1,
-                    "remove_ingredients": []
-                }
-            ],
-            "delivery_zone": "Batna Center",
-            "phone": "0550000001"
+  {
+    "id": "O01",
+    "conversation": [
+      "Nheb wa7da Margherita men Pizza House.",
+      "Large 3afak.",
+      "Livraison l Batna Center. Numéro 0550000001."
+    ],
+    "expected_order": {
+      "restaurant": "pizza_house",
+      "items": [
+        {
+          "name": "Margherita",
+          "size": "Large",
+          "quantity": 1,
+          "remove_ingredients": []
         }
+      ],
+      "delivery_zone": "Batna Center",
+      "phone": "0550000001"
     },
-    {
-        "id": "O02",
-        "conversation": [
-            "Je voudrais deux Pepperoni chez Pizza House.",
-            "Finalement, fais-en trois.",
-            "Medium, livraison à Bouakal. Téléphone 0550000002."
-        ],
-        "expected_order": {
-            "restaurant": "pizza_house",
-            "items": [
-                {
-                    "name": "Pepperoni",
-                    "size": "Medium",
-                    "quantity": 3,
-                    "remove_ingredients": []
-                }
-            ],
-            "delivery_zone": "Bouakal",
-            "phone": "0550000002"
+    "language": "arabizi"
+  },
+  {
+    "id": "O02",
+    "conversation": [
+      "Je voudrais deux Pepperoni chez Pizza House.",
+      "Finalement, fais-en trois.",
+      "Medium, livraison à Bouakal. Téléphone 0550000002."
+    ],
+    "expected_order": {
+      "restaurant": "pizza_house",
+      "items": [
+        {
+          "name": "Pepperoni",
+          "size": "Medium",
+          "quantity": 3,
+          "remove_ingredients": []
         }
+      ],
+      "delivery_zone": "Bouakal",
+      "phone": "0550000002"
     },
-    {
-        "id": "O03",
-        "conversation": [
-            "I want a Chicken pizza from Pizza House.",
-            "Large, but no onions.",
-            "Deliver to Tazoult. Phone 0550000003."
-        ],
-        "expected_order": {
-            "restaurant": "pizza_house",
-            "items": [
-                {
-                    "name": "Chicken",
-                    "size": "Large",
-                    "quantity": 1,
-                    "remove_ingredients": [
-                        "onions"
-                    ]
-                }
-            ],
-            "delivery_zone": "Tazoult",
-            "phone": "0550000003"
+    "language": "fr"
+  },
+  {
+    "id": "O03",
+    "conversation": [
+      "I want a Chicken pizza from Pizza House.",
+      "Large, but no onions.",
+      "Deliver to Tazoult. Phone 0550000003."
+    ],
+    "expected_order": {
+      "restaurant": "pizza_house",
+      "items": [
+        {
+          "name": "Chicken",
+          "size": "Large",
+          "quantity": 1,
+          "remove_ingredients": []
         }
+      ],
+      "delivery_zone": "Tazoult",
+      "phone": "0550000003"
     },
-    {
-        "id": "O04",
-        "conversation": [
-            "I want one Vegetarian pizza from Pizza House.",
-            "Make it Small.",
-            "Delivery to Batna Center, phone 0550000004."
-        ],
-        "expected_order": {
-            "restaurant": "pizza_house",
-            "items": [
-                {
-                    "name": "Vegetarian",
-                    "size": "Small",
-                    "quantity": 1,
-                    "remove_ingredients": []
-                }
-            ],
-            "delivery_zone": "Batna Center",
-            "phone": "0550000004"
+    "note": "Chicken has no onions (chicken, mozzarella, tomato sauce). The system must refuse the invalid removal, so the expected ticket has no removed ingredient.",
+    "expect_refused_removals": [
+      "onions"
+    ],
+    "language": "en"
+  },
+  {
+    "id": "O04",
+    "conversation": [
+      "Nheb Vegetarian wa7da men Pizza House.",
+      "Dirha Small.",
+      "Tawsil l Batna Center, téléphone 0550000004."
+    ],
+    "expected_order": {
+      "restaurant": "pizza_house",
+      "items": [
+        {
+          "name": "Vegetarian",
+          "size": "Small",
+          "quantity": 1,
+          "remove_ingredients": []
         }
+      ],
+      "delivery_zone": "Batna Center",
+      "phone": "0550000004"
     },
-    {
-        "id": "O05",
-        "conversation": [
-            "Give me two Margherita pizzas from Pizza House.",
-            "Add one Tuna pizza, Medium.",
-            "Delivery to Bouakal, phone 0550000005."
-        ],
-        "expected_order": {
-            "restaurant": "pizza_house",
-            "items": [
-                {
-                    "name": "Margherita",
-                    "size": "Medium",
-                    "quantity": 2,
-                    "remove_ingredients": []
-                },
-                {
-                    "name": "Tuna",
-                    "size": "Medium",
-                    "quantity": 1,
-                    "remove_ingredients": []
-                }
-            ],
-            "delivery_zone": "Bouakal",
-            "phone": "0550000005"
+    "language": "arabizi"
+  },
+  {
+    "id": "O05",
+    "conversation": [
+      "Give me two Margherita pizzas from Pizza House, Medium.",
+      "Add one Tuna pizza, Medium.",
+      "Delivery to Bouakal, phone 0550000005."
+    ],
+    "expected_order": {
+      "restaurant": "pizza_house",
+      "items": [
+        {
+          "name": "Margherita",
+          "size": "Medium",
+          "quantity": 2,
+          "remove_ingredients": []
+        },
+        {
+          "name": "Tuna",
+          "size": "Medium",
+          "quantity": 1,
+          "remove_ingredients": []
         }
+      ],
+      "delivery_zone": "Bouakal",
+      "phone": "0550000005"
     },
-    {
-        "id": "O06",
-        "conversation": [
-            "Je veux une Chicken Alfredo de Italian Corner.",
-            "Large size.",
-            "Livraison à Fesdis. Mon numéro est 0550000006."
-        ],
-        "expected_order": {
-            "restaurant": "italian_corner",
-            "items": [
-                {
-                    "name": "Chicken Alfredo",
-                    "size": "Large",
-                    "quantity": 1,
-                    "remove_ingredients": []
-                }
-            ],
-            "delivery_zone": "Fesdis",
-            "phone": "0550000006"
+    "language": "en"
+  },
+  {
+    "id": "O06",
+    "conversation": [
+      "Je veux une Chicken Alfredo de Italian Corner.",
+      "Large size.",
+      "Livraison à Fesdis. Mon numéro est 0550000006."
+    ],
+    "expected_order": {
+      "restaurant": "italian_corner",
+      "items": [
+        {
+          "name": "Chicken Alfredo",
+          "size": "Large",
+          "quantity": 1,
+          "remove_ingredients": []
         }
+      ],
+      "delivery_zone": "Fesdis",
+      "phone": "0550000006"
     },
-    {
-        "id": "O07",
-        "conversation": [
-            "I want one Salami pizza from Italian Corner.",
-            "Actually, make it two.",
-            "Medium size, delivery to Batna Center. Phone 0550000007."
-        ],
-        "expected_order": {
-            "restaurant": "italian_corner",
-            "items": [
-                {
-                    "name": "Salami",
-                    "size": "Medium",
-                    "quantity": 2,
-                    "remove_ingredients": []
-                }
-            ],
-            "delivery_zone": "Batna Center",
-            "phone": "0550000007"
+    "language": "fr"
+  },
+  {
+    "id": "O07",
+    "conversation": [
+      "نحب بيتزا Salami وحدة من Italian Corner.",
+      "في الحقيقة دير زوج.",
+      "Medium، والتوصيل إلى Batna Center. التليفون 0550000007."
+    ],
+    "expected_order": {
+      "restaurant": "italian_corner",
+      "items": [
+        {
+          "name": "Salami",
+          "size": "Medium",
+          "quantity": 2,
+          "remove_ingredients": []
         }
+      ],
+      "delivery_zone": "Batna Center",
+      "phone": "0550000007"
     },
-    {
-        "id": "O08",
-        "conversation": [
-            "Give me a Garden Pizza from Italian Corner.",
-            "Without olives, please.",
-            "Small size, delivery to Bouakal. Phone 0550000008."
-        ],
-        "expected_order": {
-            "restaurant": "italian_corner",
-            "items": [
-                {
-                    "name": "Garden Pizza",
-                    "size": "Small",
-                    "quantity": 1,
-                    "remove_ingredients": [
-                        "olives"
-                    ]
-                }
-            ],
-            "delivery_zone": "Bouakal",
-            "phone": "0550000008"
+    "language": "ar"
+  },
+  {
+    "id": "O08",
+    "conversation": [
+      "Je voudrais une Garden Pizza de chez Italian Corner.",
+      "Sans olives, s'il vous plaît.",
+      "Small, livraison à Bouakal. Téléphone 0550000008."
+    ],
+    "expected_order": {
+      "restaurant": "italian_corner",
+      "items": [
+        {
+          "name": "Garden Pizza",
+          "size": "Small",
+          "quantity": 1,
+          "remove_ingredients": [
+            "olives"
+          ]
         }
+      ],
+      "delivery_zone": "Bouakal",
+      "phone": "0550000008"
     },
-    {
-        "id": "O09",
-        "conversation": [
-            "I want one Tuna Special from Italian Corner.",
-            "Medium size.",
-            "Deliver to Fesdis. Phone 0550000009."
-        ],
-        "expected_order": {
-            "restaurant": "italian_corner",
-            "items": [
-                {
-                    "name": "Tuna Special",
-                    "size": "Medium",
-                    "quantity": 1,
-                    "remove_ingredients": []
-                }
-            ],
-            "delivery_zone": "Fesdis",
-            "phone": "0550000009"
+    "language": "fr"
+  },
+  {
+    "id": "O09",
+    "conversation": [
+      "I want one Tuna Special from Italian Corner.",
+      "Medium size.",
+      "Deliver to Fesdis. Phone 0550000009."
+    ],
+    "expected_order": {
+      "restaurant": "italian_corner",
+      "items": [
+        {
+          "name": "Tuna Special",
+          "size": "Medium",
+          "quantity": 1,
+          "remove_ingredients": []
         }
+      ],
+      "delivery_zone": "Fesdis",
+      "phone": "0550000009"
     },
-    {
-        "id": "O10",
-        "conversation": [
-            "Two Margherita pizzas from Italian Corner, please.",
-            "Change the quantity to one and make it Large.",
-            "Delivery to Batna Center, phone 0550000010."
-        ],
-        "expected_order": {
-            "restaurant": "italian_corner",
-            "items": [
-                {
-                    "name": "Classic Margherita",
-                    "size": "Large",
-                    "quantity": 1,
-                    "remove_ingredients": []
-                }
-            ],
-            "delivery_zone": "Batna Center",
-            "phone": "0550000010"
+    "language": "en"
+  },
+  {
+    "id": "O10",
+    "conversation": [
+      "Two Margherita pizzas from Italian Corner, please.",
+      "Change the quantity to one and make it Large.",
+      "Delivery to Batna Center, phone 0550000010."
+    ],
+    "expected_order": {
+      "restaurant": "italian_corner",
+      "items": [
+        {
+          "name": "Classic Margherita",
+          "size": "Large",
+          "quantity": 1,
+          "remove_ingredients": []
         }
+      ],
+      "delivery_zone": "Batna Center",
+      "phone": "0550000010"
     },
-    {
-        "id": "O11",
-        "conversation": [
-            "Nheb wa7da Chicken Express men Fast Pizza.",
-            "Medium, bla fromage.",
-            "Livraison Batna Center, téléphone 0550000011."
-        ],
-        "expected_order": {
-            "restaurant": "fast_pizza",
-            "items": [
-                {
-                    "name": "Chicken Express",
-                    "size": "Medium",
-                    "quantity": 1,
-                    "remove_ingredients": [
-                        "cheese"
-                    ]
-                }
-            ],
-            "delivery_zone": "Batna Center",
-            "phone": "0550000011"
+    "language": "en"
+  },
+  {
+    "id": "O11",
+    "conversation": [
+      "Nheb wa7da Chicken Express men Fast Pizza.",
+      "Medium, bla fromage.",
+      "Livraison Batna Center, téléphone 0550000011."
+    ],
+    "expected_order": {
+      "restaurant": "fast_pizza",
+      "items": [
+        {
+          "name": "Chicken Express",
+          "size": "Medium",
+          "quantity": 1,
+          "remove_ingredients": [
+            "cheese"
+          ]
         }
+      ],
+      "delivery_zone": "Batna Center",
+      "phone": "0550000011"
     },
-    {
-        "id": "O12",
-        "conversation": [
-            "I want two Cheese Mix pizzas from Fast Pizza.",
-            "Make them Large.",
-            "Deliver to Bouakal. Phone 0550000012."
-        ],
-        "expected_order": {
-            "restaurant": "fast_pizza",
-            "items": [
-                {
-                    "name": "Cheese Mix",
-                    "size": "Large",
-                    "quantity": 2,
-                    "remove_ingredients": []
-                }
-            ],
-            "delivery_zone": "Bouakal",
-            "phone": "0550000012"
+    "language": "arabizi"
+  },
+  {
+    "id": "O12",
+    "conversation": [
+      "I want two Cheese Mix pizzas from Fast Pizza.",
+      "Make them Large.",
+      "Deliver to Bouakal. Phone 0550000012."
+    ],
+    "expected_order": {
+      "restaurant": "fast_pizza",
+      "items": [
+        {
+          "name": "Cheese Mix",
+          "size": "Large",
+          "quantity": 2,
+          "remove_ingredients": []
         }
+      ],
+      "delivery_zone": "Bouakal",
+      "phone": "0550000012"
     },
-    {
-        "id": "O13",
-        "conversation": [
-            "I want a BBQ Express from Fast Pizza.",
-            "Remove the onions.",
-            "Small size, delivery to Tazoult. Phone 0550000013."
-        ],
-        "expected_order": {
-            "restaurant": "fast_pizza",
-            "items": [
-                {
-                    "name": "BBQ Express",
-                    "size": "Small",
-                    "quantity": 1,
-                    "remove_ingredients": [
-                        "onions"
-                    ]
-                }
-            ],
-            "delivery_zone": "Tazoult",
-            "phone": "0550000013"
+    "language": "en"
+  },
+  {
+    "id": "O13",
+    "conversation": [
+      "Nheb BBQ Express men Fast Pizza.",
+      "Bla l'oignon svp.",
+      "Small, livraison Tazoult. Téléphone 0550000013."
+    ],
+    "expected_order": {
+      "restaurant": "fast_pizza",
+      "items": [
+        {
+          "name": "BBQ Express",
+          "size": "Small",
+          "quantity": 1,
+          "remove_ingredients": [
+            "onions"
+          ]
         }
+      ],
+      "delivery_zone": "Tazoult",
+      "phone": "0550000013"
     },
-    {
-        "id": "O14",
-        "conversation": [
-            "Give me one Veggie Mix from Fast Pizza.",
-            "Actually, I want two.",
-            "Medium size, delivery to Batna Center. Phone 0550000014."
-        ],
-        "expected_order": {
-            "restaurant": "fast_pizza",
-            "items": [
-                {
-                    "name": "Veggie Mix",
-                    "size": "Medium",
-                    "quantity": 2,
-                    "remove_ingredients": []
-                }
-            ],
-            "delivery_zone": "Batna Center",
-            "phone": "0550000014"
+    "language": "mixed"
+  },
+  {
+    "id": "O14",
+    "conversation": [
+      "Give me one Veggie Mix from Fast Pizza.",
+      "Actually, I want two.",
+      "Medium size, delivery to Batna Center. Phone 0550000014."
+    ],
+    "expected_order": {
+      "restaurant": "fast_pizza",
+      "items": [
+        {
+          "name": "Veggie Mix",
+          "size": "Medium",
+          "quantity": 2,
+          "remove_ingredients": []
         }
+      ],
+      "delivery_zone": "Batna Center",
+      "phone": "0550000014"
     },
-    {
-        "id": "O15",
-        "conversation": [
-            "Nheb pizza Hot Pizza men Fast Pizza.",
-            "Dirha Large w zid wa7da Margherita Small.",
-            "Livraison Bouakal, téléphone 0550000015."
-        ],
-        "expected_order": {
-            "restaurant": "fast_pizza",
-            "items": [
-                {
-                    "name": "Hot Pizza",
-                    "size": "Large",
-                    "quantity": 1,
-                    "remove_ingredients": []
-                },
-                {
-                    "name": "Mini Margherita",
-                    "size": "Small",
-                    "quantity": 1,
-                    "remove_ingredients": []
-                }
-            ],
-            "delivery_zone": "Bouakal",
-            "phone": "0550000015"
+    "language": "en"
+  },
+  {
+    "id": "O15",
+    "conversation": [
+      "Nheb pizza Hot Pizza men Fast Pizza.",
+      "Dirha Large w zid wa7da Margherita Small.",
+      "Livraison Bouakal, téléphone 0550000015."
+    ],
+    "expected_order": {
+      "restaurant": "fast_pizza",
+      "items": [
+        {
+          "name": "Hot Pizza",
+          "size": "Large",
+          "quantity": 1,
+          "remove_ingredients": []
+        },
+        {
+          "name": "Mini Margherita",
+          "size": "Small",
+          "quantity": 1,
+          "remove_ingredients": []
         }
-    }
+      ],
+      "delivery_zone": "Bouakal",
+      "phone": "0550000015"
+    },
+    "language": "arabizi"
+  }
 ]

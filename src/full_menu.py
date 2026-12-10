@@ -79,3 +79,52 @@ def ask_restaurant_full_menu(question: str, restaurant_id: str) -> str:
     """Full-Menu counterpart of src.rag.ask_restaurant_assistant()."""
     restaurant_id = normalize_restaurant_id(restaurant_id)
     return generate_text(build_full_menu_prompt(question, restaurant_id))
+
+
+def build_all_restaurants_context() -> str:
+    """Build complete context for all restaurants."""
+    blocks = []
+
+    for restaurant_id, restaurant in load_restaurants().items():
+        blocks.append(f"""
+Restaurant: {restaurant['name']}
+Opening hours: {restaurant['opening_hours']}
+Delivery zones and prices: {restaurant['delivery_zones']}
+Promotion: {restaurant['promotion']}
+""")
+
+        for pizza in restaurant["items"]:
+            blocks.append(f"""
+Restaurant: {restaurant['name']}
+Pizza: {pizza['name']}
+Prices by size: {pizza['sizes']}
+Ingredients: {pizza['ingredients']}
+Allergens: {pizza['allergens']}
+""")
+
+    return "\n\n".join(blocks)
+
+
+def ask_all_restaurants_full_menu(question: str) -> str:
+    """Answer using the complete menus of all restaurants."""
+    context = build_all_restaurants_context()
+
+    prompt = f"""
+You are a helpful multilingual pizza assistant.
+
+Answer using ONLY the information in the context.
+
+{ANSWER_RULES}
+
+Always identify which restaurant each price or detail belongs to.
+Never mix information between restaurants.
+
+CONTEXT:
+{context}
+
+CUSTOMER QUESTION:
+{question}
+
+ANSWER:
+"""
+    return generate_text(prompt)                                                                

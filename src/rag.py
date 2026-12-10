@@ -297,3 +297,74 @@ def ask_restaurant_assistant(question, restaurant_id, top_k=3):
     prompt = build_rag_prompt(question, results)
 
     return generate_text(prompt)
+
+
+# --------------------------------------------------
+# 10. MULTI-RESTAURANT RETRIEVAL
+# --------------------------------------------------
+
+def retrieve_documents_all(question, top_k=3):
+    """Retrieve relevant documents from all restaurants."""
+
+    documents = build_documents()
+    embeddings = get_document_embeddings()
+    model = get_embedding_model()
+
+    query_embedding = model.encode(
+        [question],
+        convert_to_numpy=True,
+        normalize_embeddings=True
+    )[0]
+
+    scores = embeddings @ query_embedding
+    results = []
+
+    for restaurant_id in load_restaurants():
+
+        candidates = [
+            index
+            for index, document in enumerate(documents)
+            if document["restaurant_id"] == restaurant_id
+        ]
+
+        best_indices = sorted(
+            candidates,
+            key=lambda index: scores[index],
+            reverse=True
+        )[:top_k]
+
+        selected_indices = list(best_indices)
+
+        # Always include general information for this restaurant.
+        if not any(
+            documents[index]["type"] == "general"
+            for index in selected_indices
+        ):
+            general_index = next(
+                index for index in candidates
+                if documents[index]["type"] == "general"
+            )
+            selected_indices.append(general_index)
+
+        for index in selected_indices:
+            results.append({
+                **documents[index],
+                "score": float(scores[index])
+            })
+
+    return results
+
+
+def ask_all_restaurants_assistant(question, top_k=3):
+    """Answer questions using information from all restaurants."""
+
+    normalized_question = normalize_question(question)
+
+    results = retrieve_documents_all(
+        normalized_question,
+        top_k=top_k
+    )
+
+    prompt = build_rag_prompt(question, results)
+
+    return generate_text(prompt)

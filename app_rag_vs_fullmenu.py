@@ -14,7 +14,11 @@ from pathlib import Path
 import streamlit as st
 
 from src.assistant import PizzaAssistant
-from src.full_menu import ask_restaurant_full_menu
+from src.rag import ask_all_restaurants_assistant
+from src.full_menu import (
+    ask_restaurant_full_menu,
+    ask_all_restaurants_full_menu,
+)
 from src.price_check import find_invented_prices
 
 ROOT = Path(__file__).resolve().parent
@@ -25,27 +29,96 @@ st.set_page_config(page_title="Pizza AI - RAG vs Full-Menu", page_icon="🍕", l
 
 
 def guard(answer: str, restaurant_id: str) -> tuple[str, list[int]]:
-    """Never show a price that is not in restaurants.json."""
-    invented = find_invented_prices(answer, RESTAURANTS[restaurant_id])
+    """Never show a price absent from the official restaurant data."""
+
+    if restaurant_id == "all_restaurants":
+        combined_data = {
+            "items": [
+                item
+                for restaurant in RESTAURANTS.values()
+                for item in restaurant.get("items", [])
+            ],
+            "delivery_zones": {
+                zone: price
+                for restaurant in RESTAURANTS.values()
+                for zone, price in restaurant.get("delivery_zones", {}).items()
+            },
+            "promotion": " ".join(
+                str(restaurant.get("promotion", ""))
+                for restaurant in RESTAURANTS.values()
+            ),
+        }
+        restaurant_data = combined_data
+    else:
+        restaurant_data = RESTAURANTS[restaurant_id]
+
+    invented = find_invented_prices(answer, restaurant_data)
+
     if invented:
-        return ("⚠️ The answer contained a price that is not in this restaurant's official menu, "
-                "so it was withheld. Please rephrase or check the menu.", invented)
+        return (
+            "⚠️ The answer contained prices not found in the official "
+            "restaurant database. Please check the menu.",
+            invented,
+        )
+
     return answer, []
 
+def answer_question(
+    question: str,
+    rid: str,
+    mode: str,
+    assistant: PizzaAssistant | None,
+) -> str:
 
-def answer_question(question: str, rid: str, mode: str, assistant: PizzaAssistant) -> str:
-    systems = {"Ask (RAG)": [("RAG", lambda: assistant.ask(question))],
-               "Ask (Full-Menu)": [("Full-Menu", lambda: ask_restaurant_full_menu(question, rid))],
-               "Compare RAG vs Full-Menu": [("RAG", lambda: assistant.ask(question)),
-                                            ("Full-Menu", lambda: ask_restaurant_full_menu(question, rid))]}[mode]
+    if rid == "all_restaurants":
+        systems = {
+            "Ask (RAG)": [
+                ("RAG", lambda: ask_all_restaurants_assistant(question))
+            ],
+            "Ask (Full-Menu)": [
+                ("Full-Menu", lambda: ask_all_restaurants_full_menu(question))
+            ],
+            "Compare RAG vs Full-Menu": [
+                ("RAG", lambda: ask_all_restaurants_assistant(question)),
+                ("Full-Menu", lambda: ask_all_restaurants_full_menu(question)),
+            ],
+        }[mode]
+
+    else:
+        systems = {
+            "Ask (RAG)": [
+                ("RAG", lambda: assistant.ask(question))
+            ],
+            "Ask (Full-Menu)": [
+                ("Full-Menu", lambda: ask_restaurant_full_menu(question, rid))
+            ],
+            "Compare RAG vs Full-Menu": [
+                ("RAG", lambda: assistant.ask(question)),
+                ("Full-Menu", lambda: ask_restaurant_full_menu(question, rid)),
+            ],
+        }[mode]
+
     parts = []
+
     for label, ask in systems:
         try:
             text, invented = guard(str(ask()), rid)
-            badge = "✅ prices verified" if not invented else f"⚠️ invented: {invented}"
-        except Exception as error:                      # one failing system must not hide the other
-            text, badge = f"Error: `{type(error).__name__}: {error}`", "⚠️ no answer"
-        parts.append(f"**{label}** · _{badge}_\n\n{text}" if len(systems) > 1 else text)
+
+            badge = (
+                "✅ prices verified"
+                if not invented
+                else f"⚠️ invented: {invented}"
+            )
+
+        except Exception as error:
+            text = f"Error: `{type(error).__name__}: {error}`"
+            badge = "⚠️ no answer"
+
+        if len(systems) > 1:
+            parts.append(f"**{label}** · _{badge}_\n\n{text}")
+        else:
+            parts.append(text)
+
     return "\n\n---\n\n".join(parts)
 
 
@@ -61,11 +134,35 @@ st.session_state.setdefault("chats", {})
 st.session_state.setdefault("tickets", {})
 
 st.title("🍕 Pizza AI - RAG vs Full-Menu")
-rid = st.selectbox("Restaurant", list(RESTAURANTS), format_func=lambda k: RESTAURANTS[k]["name"])
-assistant = st.session_state.assistants.setdefault(rid, PizzaAssistant(rid))
-chat = st.session_state.chats.setdefault(rid, [])
-mode = st.radio("Mode", MODES, horizontal=True)
+RESTAURANT_OPTIONS = list(RESTAURANTS) + ["all_restaurants"]
 
+rid = st.selectbox(
+    "Restaurant",
+    RESTAURANT_OPTIONS,
+    format_func=lambda k: (
+        "All Restaurants"
+        if k == "all_restaurants"
+        else RESTAURANTS[k]["name"]
+    ),
+)
+
+if rid == "all_restaurants":
+    assistant = None
+    available_modes = MODES[:3]
+else:
+    if rid not in st.session_state.assistants:
+        st.session_state.assistants[rid] = PizzaAssistant(rid)
+
+    assistant = st.session_state.assistants[rid]
+    available_modes = MODES
+
+chat = st.session_state.chats.setdefault(rid, [])
+
+mode = st.radio(
+    "Mode",
+    available_modes,
+    horizontal=True,
+)
 left, right = st.columns([2, 1], gap="large")
 
 with left:
@@ -86,36 +183,88 @@ with left:
         st.rerun()
 
 with right:
-    st.subheader("Order recap")
-    try:
-        recap = assistant.show_recap()
-        st.write(f"**Restaurant:** {recap.get('restaurant', RESTAURANTS[rid]['name'])}")
-        for item in recap.get("items", []):
-            st.write(f"• {item.get('quantity', 1)} × {item.get('size', '')} {item.get('name', '')}")
-        st.write(f"**Subtotal:** {recap.get('subtotal')} DA · **Discount:** {recap.get('discount')} DA · "
-                 f"**Delivery:** {recap.get('delivery_fee')} DA")
-        st.markdown(f"### Total: {recap.get('total')} DA")
-        if recap.get("promotion_reward"):
-            st.success(str(recap["promotion_reward"]))
-        if st.button("Confirm this order", type="primary"):
-            assistant.confirm(True)
-            st.session_state.tickets[rid] = assistant.get_ticket()
-            st.rerun()
-    except Exception:
-        st.info("The recap appears when the basket and delivery details (zone, address, phone) are complete. "
-                "Use the 'Place / modify an order' mode.")
-    ticket = st.session_state.tickets.get(rid)
-    if ticket:
-        st.subheader("Validated JSON ticket")
-        st.json(ticket)
+
+    if rid == "all_restaurants":
+        st.subheader("Restaurant Comparison")
+        st.info(
+            "You are exploring all three restaurants. "
+            "Order placement is available only after selecting "
+            "one specific restaurant."
+        )
+
+    else:
+        st.subheader("Order recap")
+
+        try:
+            recap = assistant.show_recap()
+
+            st.write(
+                f"**Restaurant:** "
+                f"{recap.get('restaurant', RESTAURANTS[rid]['name'])}"
+            )
+
+            for item in recap.get("items", []):
+                st.write(
+                    f"• {item.get('quantity', 1)} × "
+                    f"{item.get('size', '')} "
+                    f"{item.get('name', '')}"
+                )
+
+            st.write(
+                f"**Subtotal:** {recap.get('subtotal')} DA · "
+                f"**Discount:** {recap.get('discount')} DA · "
+                f"**Delivery:** {recap.get('delivery_fee')} DA"
+            )
+
+            st.markdown(f"### Total: {recap.get('total')} DA")
+
+            if recap.get("promotion_reward"):
+                st.success(str(recap["promotion_reward"]))
+
+            if st.button("Confirm this order", type="primary"):
+                assistant.confirm(True)
+                st.session_state.tickets[rid] = assistant.get_ticket()
+                st.rerun()
+
+        except Exception:
+            st.info(
+                "The recap appears when the basket and delivery details "
+                "(zone, address, phone) are complete. "
+                "Use the 'Place / modify an order' mode."
+            )
+
+        ticket = st.session_state.tickets.get(rid)
+
+        if ticket:
+            st.subheader("Validated JSON ticket")
+            st.json(ticket)
 
     summary_path = ROOT / "results" / "summary.json"
+
     with st.expander("RAG vs Full-Menu experiment results"):
+
         if summary_path.exists():
-            summary = json.loads(summary_path.read_text(encoding="utf-8"))
-            for label, key in (("RAG", "rag"), ("Full-Menu", "full_menu")):
+
+            summary = json.loads(
+                summary_path.read_text(encoding="utf-8")
+            )
+
+            for label, key in (
+                ("RAG", "rag"),
+                ("Full-Menu", "full_menu"),
+            ):
+
                 d = summary.get("systems", {}).get(key, {})
-                st.write(f"**{label}** - accuracy {d.get('accuracy_pct', '-')} % · exact orders "
-                         f"{d.get('exact_order_pct', '-')} % · invented prices {d.get('invented_prices_total', '-')}")
+
+                st.write(
+                    f"**{label}** - "
+                    f"accuracy {d.get('accuracy_pct', '-')} % · "
+                    f"exact orders {d.get('exact_order_pct', '-')} % · "
+                    f"invented prices "
+                    f"{d.get('invented_prices_total', '-')}"
+                )
+
         else:
-            st.info("No results yet. Run `python evaluation.py --run`.")
+            st.info(
+                "No results yet. Run `python evaluation.py --run`."
+            )
